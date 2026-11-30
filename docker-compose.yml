@@ -1,0 +1,13 @@
+services:
+  dukaan-dost-ai:
+    build: .
+    container_name: dukaan-dost-ai
+    ports:
+      - "3000:3000"
+    environment:
+      - DB_PATH=/app/data/dukaan.db
+    volumes:
+      - dukaan_data:/app/data
+    restart: unless-stopped
+volumes:
+  dukaan_data:
